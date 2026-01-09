@@ -1,0 +1,269 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 95%;
+    margin: 0 auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+.semester-info {
+    font-size: 1.1em;
+    opacity: 0.9;
+}
+
+.controls {
+    padding: 20px 30px;
+    background: #f8f9fa;
+    border-bottom: 2px solid #e9ecef;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.student-input {
+    display: flex;
+    gap: 10px;
+}
+
+.student-input input {
+    padding: 10px 15px;
+    border: 2px solid #dee2e6;
+    border-radius: 6px;
+    font-size: 1em;
+    min-width: 250px;
+    transition: border-color 0.3s;
+}
+
+.student-input input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+button {
+    padding: 10px 20px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.1s;
+}
+
+button:hover {
+    background: #5568d3;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+#clearData {
+    background: #dc3545;
+}
+
+#clearData:hover {
+    background: #c82333;
+}
+
+#exportData {
+    background: #28a745;
+}
+
+#exportData:hover {
+    background: #218838;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+}
+
+.table-container {
+    overflow-x: auto;
+    max-height: calc(100vh - 400px);
+    overflow-y: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9em;
+}
+
+thead {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+th {
+    background: #495057;
+    color: white;
+    padding: 12px 8px;
+    text-align: center;
+    font-weight: 600;
+    border: 1px solid #dee2e6;
+    white-space: nowrap;
+    font-size: 0.85em;
+}
+
+.student-header {
+    position: sticky;
+    left: 0;
+    z-index: 11;
+    min-width: 180px;
+    text-align: left;
+    background: #343a40;
+}
+
+.total-header {
+    position: sticky;
+    left: 180px;
+    z-index: 11;
+    background: #343a40;
+    min-width: 70px;
+}
+
+.date-header {
+    min-width: 50px;
+}
+
+td {
+    padding: 10px 8px;
+    text-align: center;
+    border: 1px solid #dee2e6;
+}
+
+.student-name {
+    position: sticky;
+    left: 0;
+    background: white;
+    font-weight: 500;
+    text-align: left;
+    z-index: 5;
+    padding-left: 15px;
+}
+
+.total-cell {
+    position: sticky;
+    left: 180px;
+    background: #f8f9fa;
+    font-weight: 600;
+    z-index: 5;
+}
+
+.participation-cell {
+    cursor: pointer;
+    transition: background 0.2s;
+    user-select: none;
+}
+
+.participation-cell:hover {
+    background: #e9ecef;
+}
+
+.participation-cell.present {
+    background: #d4edda;
+    color: #155724;
+}
+
+.participation-cell.present:hover {
+    background: #c3e6cb;
+}
+
+.remove-btn {
+    padding: 5px 10px;
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85em;
+    margin-left: 10px;
+}
+
+.remove-btn:hover {
+    background: #c82333;
+}
+
+tbody tr:nth-child(even) .student-name {
+    background: #f8f9fa;
+}
+
+tbody tr:nth-child(even) .participation-cell:not(.present) {
+    background: #f8f9fa;
+}
+
+.stats {
+    padding: 20px 30px;
+    background: #f8f9fa;
+    border-top: 2px solid #e9ecef;
+    display: flex;
+    gap: 30px;
+}
+
+.stat-item {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.stat-label {
+    font-weight: 600;
+    color: #495057;
+}
+
+#totalStudents, #totalDays {
+    font-size: 1.2em;
+    font-weight: 700;
+    color: #667eea;
+}
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.8em;
+    }
+
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .student-input {
+        flex-direction: column;
+    }
+
+    .student-input input {
+        min-width: 100%;
+    }
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Participation Tracker - Spring 2026</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Student Participation Tracker</h1>
+            <p class="semester-info">Spring Semester 2026 | January 12 - April 24 | MWF</p>
+        </header>
+
+        <div class="controls">
+            <div class="student-input">
+                <input type="text" id="studentName" placeholder="Enter student name" />
+                <button id="addStudent">Add Student</button>
+            </div>
+            <div class="actions">
+                <button id="exportData">Export Data</button>
+                <button id="clearData">Clear All Data</button>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table id="attendanceTable">
+                <thead>
+                    <tr id="headerRow">
+                        <th class="student-header">Student Name</th>
+                        <th class="total-header">Total</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                </tbody>
+            </table>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-label">Total Students:</span>
+                <span id="totalStudents">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Total Class Days:</span>
+                <span id="totalDays">45</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
